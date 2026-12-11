@@ -1,4 +1,4 @@
-<!DOCTYPE
+<!DOCTYPE html>
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
@@ -12,86 +12,168 @@
             --bg: #fffcf5;
             --text: #222222;
         }
-        body { font-family: sans-serif; background: var(--bg); color: var(--text); padding: 15px; margin: 0; }
-        h1, h2 { color: var(--primary); text-align: center; }
-        .info-box { background: #fee8d6; padding: 10px; border-radius: 8px; margin-bottom: 20px; font-size: 0.9em; line-height: 1.5; }
+        body { font-family: sans-serif; background: var(--bg); color: var(--text); padding: 15px; margin: 0; padding-bottom: 90px; }
+        h1, h2, h3 { color: var(--primary); text-align: center; }
         .product-card { background: #fff; border: 1px solid #ddd; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .product-title { font-weight: bold; font-size: 1.1em; color: var(--text); }
-        .price-list { margin: 10px 0; font-size: 0.9em; color: #555; }
-        .weight-select { width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; margin-top: 10px; }
-        .order-btn { width: 100%; background: var(--secondary); color: white; border: none; padding: 12px; border-radius: 5px; font-weight: bold; margin-top: 10px; }
-        .wholesale-section { background: #eef8ee; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center; }
-        .wholesale-btn { background: var(--primary); color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-top: 10px; }
+        .product-title { font-weight: bold; font-size: 1.2em; color: var(--text); margin-bottom: 10px; }
+        .weight-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+        .weight-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; }
+        .price-tag { font-weight: bold; color: var(--secondary); }
+        .add-btn { background: var(--primary); color: white; border: none; padding: 6px 14px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        
+        /* Floating Cart Bar */
+        .cart-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--secondary); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 1000; }
+        .cart-info { font-weight: bold; }
+        .checkout-btn { background: var(--accent); color: #333; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; }
+
+        /* Admin Panel */
+        #admin-trigger { text-align: center; margin-top: 30px; color: #888; font-size: 0.8em; cursor: pointer; }
+        .admin-panel { display: none; background: #fff5e6; border: 2px dashed var(--accent); padding: 20px; border-radius: 10px; margin-top: 10px; }
+        .admin-panel input { width: 60px; padding: 5px; margin-bottom: 5px; }
+        .admin-btn { background: var(--primary); color: white; border: none; padding: 8px 15px; border-radius: 5px; margin-top: 10px; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <h1>चौधरी अचार (Choudhary Achar)</h1>
+    <h1 id="brand-header">चौधरी अचार (Choudhary Achar)</h1>
     <p style="text-align: center; color: var(--secondary); font-style: italic;">स्वाद ऐसा जो मन में समा जाए</p>
-
-    <div class="info-box">
-        <b>दुकान पता:</b> Canal Road, Rang Talab, Raza Nagar, Choudhary Achar, Kota (Rajasthan)<br>
-        <b>प्रोपराइटर:</b> Azimuddin (+91 9829136610)<br>
-        <b>डिलीवरी नियम:</b> 500 ग्राम व 1 किलो पर ₹50 डिलीवरी चार्ज। 2 किलो और 5 किलो पर FREE डिलीवरी (कोटा शहर)।<br>
-        <b>पेमेंट:</b> ऑनलाइन UPI QR / Cash on Delivery (COD)।
-    </div>
-
-    <h2>हमारे अचार व मुरब्बा</h2>
 
     <div id="products-container"></div>
 
-    <div class="wholesale-section">
-        <h3>ढाबा, शादी-ब्याह या थोक ऑर्डर</h3>
-        <p>बड़े ऑर्डर या स्पेशल पैकिंग के लिए सीधे संपर्क करें:</p>
-        <a href="https://wa.me/919829136610?text=नमस्ते%20Azimuddin%20जी,%20मुझे%20थोक%20में%20अचार%20का%20ऑर्डर%20देना%20है।" class="wholesale-btn" target="_blank">WhatsApp पर बात करें (+91 9352926610)</a>
+    <!-- ओनर पैनल -->
+    <div id="admin-trigger" onclick="toggleAdmin()">ओनर सेटिंग्स (गुप्त)</div>
+    <div id="admin-panel" class="admin-panel">
+        <h3>मूल्य निर्धारण (Price Setup)</h3>
+        <p><small>*बदलाव करने के बाद "कोड कॉपी करें" दबाएं और इसे GitHub पर पेस्ट कर दें।</small></p>
+        <div id="admin-inputs"></div>
+        <button class="admin-btn" onclick="saveAdminPrices()">कोड कॉपी करें</button>
+    </div>
+
+    <!-- फ्लोटिंग कार्ट -->
+    <div class="cart-bar">
+        <div class="cart-info">
+            <span id="cart-count">0 आइटम</span> | कुल: <span id="cart-total">₹0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">WhatsApp पर ऑर्डर भेजें</button>
     </div>
 
     <script>
-        const products = [
-            "केरी का अचार", "निचोड़ का अचार", "आंवले का अचार", 
-            "हल्दी का अचार", "नींबू का अचार", "हरी मिर्च का अचार", 
-            "लाल मिर्च का भरवां अचार", "आंवले का मुरब्बा"
-        ];
+        // डिफ़ॉल्ट कीमतें (यहाँ से आप बदलाव कर सकते हैं)
+        let productPrices = {
+            "केरी का अचार": { "500g": 100, "1kg": 180, "2kg": 340, "5kg": 750 },
+            "निचोड़ का अचार": { "500g": 120, "1kg": 200, "2kg": 380, "5kg": 850 },
+            "आंवले का अचार": { "500g": 90, "1kg": 160, "2kg": 300, "5kg": 700 },
+            "हल्दी का अचार": { "500g": 110, "1kg": 190, "2kg": 360, "5kg": 800 },
+            "नींबू का अचार": { "500g": 100, "1kg": 180, "2kg": 340, "5kg": 750 },
+            "हरी मिर्च का अचार": { "500g": 100, "1kg": 180, "2kg": 340, "5kg": 750 },
+            "लाल मिर्च का भरवां अचार": { "500g": 120, "1kg": 200, "2kg": 380, "5kg": 850 },
+            "आंवले का मुरब्बा": { "500g": 100, "1kg": 190, "2kg": 370, "5kg": 900 }
+        };
 
-        const container = document.getElementById('products-container');
+        let cart = [];
 
-        products.forEach(item => {
-            const card = document.createElement('div');
-            card.className = 'product-card';
-            card.innerHTML = `
-                <div class="product-title">${item}</div>
-                <div class="price-list">
-                    • 500 ग्राम: ₹100 + ₹50 (डिलीवरी चार्ज)<br>
-                    • 1 किलो: ₹180 + ₹50 (डिलीवरी चार्ज)<br>
-                    • 2 किलो: ₹340 (FREE डिलीवरी)<br>
-                    • 5 किलो: ₹750 (FREE डिलीवरी)
-                </div>
-                <select class="weight-select" onchange="updateOrderLink('${item}', this)">
-                    <option value="">वजन चुनें...</option>
-                    <option value="500 ग्राम (₹100 + ₹50 डिलीवरी)">500 ग्राम (₹100)</option>
-                    <option value="1 किलो (₹180 + ₹50 डिलीवरी)">1 किलो (₹180)</option>
-                    <option value="2 किलो (₹340 - FREE डिलीवरी)">2 किलो (₹340)</option>
-                    <option value="5 किलो (₹750 - FREE डिलीवरी)">5 किलो (₹750)</option>
-                </select>
-                <a id="link-${item.replace(/\s+/g, '')}" href="#" target="_blank" style="display:none;">
-                    <button class="order-btn">WhatsApp पर ऑर्डर करें</button>
-                </a>
-            `;
-            container.appendChild(card);
-        });
+        // UI रेंडर करें
+        function renderProducts() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
 
-        function updateOrderLink(itemName, selectElement) {
-            const selectedValue = selectElement.value;
-            const linkElement = document.getElementById(`link-${itemName.replace(/\s+/g, '')}`);
-            
-            if (selectedValue) {
-                const message = `नमस्ते Choudhary Achar,\n\nमुझे ऑर्डर करना है:\nआइटम: ${itemName}\nवजन/रेट: ${selectedValue}\n\nपेमेंट: ऑनलाइन UPI / Cash on Delivery`;
-                linkElement.href = `https://wa.me/919352926610?text=${encodeURIComponent(message)}`;
-                linkElement.style.display = 'block';
-            } else {
-                linkElement.style.display = 'none';
+            for (let [name, weights] of Object.entries(productPrices)) {
+                let card = document.createElement('div');
+                card.className = 'product-card';
+                
+                let weightHtml = '';
+                for (let [w, price] of Object.entries(weights)) {
+                    weightHtml += `
+                        <div class="weight-row">
+                            <span>${w}</span>
+                            <span class="price-tag">₹${price}</span>
+                            <button class="add-btn" onclick="addToCart('${name}', '${w}', ${price})">जोड़ें</button>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="product-title">${name}</div>
+                    <div class="weight-options">${weightHtml}</div>
+                `;
+                container.appendChild(card);
             }
         }
+
+        function addToCart(name, weight, price) {
+            cart.push({ name, weight, price });
+            updateCart();
+        }
+
+        function updateCart() {
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cart-count').innerText = `${cart.length} आइटम`;
+            document.getElementById('cart-total').innerText = `₹${total}`;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("कृपया पहले कोई अचार चुनें!");
+                return;
+            }
+
+            let summary = cart.map(item => `• ${item.name} (${item.weight}) - ₹${item.price}`).join('\n');
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            
+            let message = `नमस्ते चौधरी अचार,\n\nमेरा ऑर्डर:\n${summary}\n\nकुल बिल: ₹${total}\n\nकृपया डिलीवरी कन्फर्म करें।`;
+            
+            let url = `https://wa.me/919829136610?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // ओनर पैनल फंक्शन
+        let tapCount = 0;
+        function toggleAdmin() {
+            tapCount++;
+            if (tapCount >= 3) {
+                tapCount = 0;
+                let panel = document.getElementById('admin-panel');
+                panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+                if(panel.style.display === 'block') buildAdminInputs();
+            }
+        }
+
+        document.getElementById('brand-header').addEventListener('click', toggleAdmin);
+
+        function buildAdminInputs() {
+            const container = document.getElementById('admin-inputs');
+            container.innerHTML = '';
+            for (let [name, weights] of Object.entries(productPrices)) {
+                let div = document.createElement('div');
+                div.style.marginBottom = '10px';
+                div.innerHTML = `<strong>${name}</strong><br>`;
+                for (let [w, p] of Object.entries(weights)) {
+                    div.innerHTML += `${w}: <input type="number" data-item="${name}" data-weight="${w}" value="${p}"> `;
+                }
+                container.appendChild(div);
+            }
+        }
+
+        function saveAdminPrices() {
+            let inputs = document.querySelectorAll('#admin-inputs input');
+            inputs.forEach(input => {
+                let item = input.getAttribute('data-item');
+                let weight = input.getAttribute('data-weight');
+                productPrices[item][weight] = parseInt(input.value) || 0;
+            });
+
+            localStorage.setItem('choudhary_prices', JSON.stringify(productPrices));
+            renderProducts();
+            
+            // कोड का अलर्ट ताकि यूजर अपडेटेड कोड कॉपी कर सके
+            alert("कीमतें अपडेट हो गई हैं! आप ब्राउज़र कंसोल से या GitHub पर सीधे 'productPrices' ऑब्जेक्ट बदल सकते हैं।");
+        }
+
+        // लोड होते ही चलाएं
+        if(localStorage.getItem('choudhary_prices')) {
+            productPrices = JSON.parse(localStorage.getItem('choudhary_prices'));
+        }
+        renderProducts();
     </script>
 </body>
 </html>
