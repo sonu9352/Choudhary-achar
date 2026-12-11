@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>चौधरी अचार | स्वाद ऐसा जो मन में समा जाए</title>
     <style>
         :root {
@@ -12,81 +12,134 @@
             --bg: #fffcf5;
             --text: #222222;
         }
-        body { font-family: sans-serif; background: var(--bg); color: var(--text); padding: 15px; margin: 0; padding-bottom: 150px; }
-        h1, h2, h3 { color: var(--primary); text-align: center; }
+        body { font-family: sans-serif; background: var(--bg); color: var(--text); padding: 15px; margin: 0; padding-bottom: 160px; }
+        h1, h2, h3 { color: var(--primary); text-align: center; margin-bottom: 5px; }
         
-        /* Trust Banner */
         .trust-banner { background: #eef8ee; border: 1px solid #c2e2c2; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-size: 0.95em; color: #333; }
         .trust-banner strong { color: var(--secondary); display: block; margin-bottom: 4px; }
 
         .product-card { background: #fff; border: 1px solid #ddd; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .product-title { font-weight: bold; font-size: 1.2em; color: var(--text); margin-bottom: 10px; }
-        .weight-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-        .weight-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; }
+        .product-title { font-weight: bold; font-size: 1.15em; color: var(--text); margin-bottom: 10px; border-bottom: 2px solid #f7e6d4; padding-bottom: 5px; }
+        .weight-options { display: flex; flex-direction: column; gap: 8px; }
+        .weight-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f0f0f0; }
+        .weight-row:last-child { border-bottom: none; }
         .price-tag { font-weight: bold; color: var(--secondary); font-size: 1.05em; }
-        .add-btn { background: var(--primary); color: white; border: none; padding: 6px 16px; border-radius: 5px; font-weight: bold; cursor: pointer; }
-        .add-btn:hover { background: #711900; }
         
-        /* Bulk Order Section */
-        .bulk-banner { background: #fff2e6; border: 2px dashed var(--accent); padding: 18px; border-radius: 12px; margin: 30px 0; text-align: center; }
+        .qty-controls { display: flex; align-items: center; gap: 8px; }
+        .add-btn { background: var(--primary); color: white; border: none; padding: 6px 14px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .qty-btn { background: var(--primary); color: white; border: none; width: 28px; height: 28px; border-radius: 5px; font-weight: bold; font-size: 1.1em; cursor: pointer; }
+        .qty-num { font-weight: bold; min-width: 20px; text-align: center; }
+
+        /* Customer Details & Payment */
+        .customer-form { background: #fff5e6; border: 1px solid #f39c12; padding: 15px; border-radius: 10px; margin-top: 20px; margin-bottom: 20px; }
+        .customer-form h3 { margin-top: 0; font-size: 1.1em; color: var(--primary); text-align: left; margin-bottom: 12px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 0.9em; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 1em; background: #fff; }
+        
+        /* UPI Payment Box */
+        .upi-box { display: none; background: #e8f5e9; border: 2px solid #2d5a27; padding: 15px; border-radius: 8px; margin-top: 12px; text-align: center; }
+        .upi-id-text { font-size: 1.1em; font-weight: bold; color: #1b5e20; background: #fff; padding: 8px 12px; border-radius: 6px; display: inline-block; margin: 8px 0; border: 1px dashed #2d5a27; }
+        .copy-btn { background: #2d5a27; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; margin-left: 6px; font-size: 0.9em; }
+        .pay-now-btn { display: block; width: 100%; background: #5f259f; color: white; text-decoration: none; padding: 12px; border-radius: 6px; font-weight: bold; font-size: 1.05em; margin-top: 10px; box-sizing: border-box; }
+
+        .bulk-banner { background: #fff2e6; border: 2px dashed var(--accent); padding: 18px; border-radius: 12px; margin: 25px 0; text-align: center; }
         .bulk-banner h3 { margin-top: 0; color: var(--primary); }
-        .bulk-btn { display: inline-block; background: #25d366; color: white; padding: 12px 24px; text-decoration: none; border-radius: 25px; font-weight: bold; margin-top: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .bulk-btn { display: inline-block; background: #25d366; color: white; padding: 12px 24px; text-decoration: none; border-radius: 25px; font-weight: bold; margin-top: 10px; }
 
-        /* Floating Cart Bar */
-        .cart-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--secondary); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; box-shadow: 0 -2px 12px rgba(0,0,0,0.15); z-index: 1000; }
-        .cart-info { font-weight: bold; font-size: 1.1em; }
-        .delivery-note { font-size: 0.8em; color: #e1ffe1; display: block; margin-top: 3px; }
-        .checkout-btn { background: var(--accent); color: #222; border: none; padding: 12px 24px; border-radius: 6px; font-weight: bold; cursor: pointer; text-decoration: none; font-size: 0.95em; }
+        .cart-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--secondary); color: white; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; box-shadow: 0 -2px 12px rgba(0,0,0,0.2); z-index: 1000; gap: 10px; }
+        .cart-info { font-weight: bold; font-size: 1em; }
+        .delivery-note { font-size: 0.78em; color: #e1ffe1; display: block; margin-top: 3px; font-weight: normal; }
+        .checkout-btn { background: var(--accent); color: #222; border: none; padding: 12px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.95em; white-space: nowrap; }
 
-        /* Admin Panel */
-        #admin-trigger { text-align: center; margin-top: 50px; color: #aaa; font-size: 0.85em; cursor: pointer; user-select: none; }
-        .admin-panel { display: none; background: #fffadc; border: 2px dashed var(--accent); padding: 20px; border-radius: 10px; margin-top: 15px; }
-        .admin-panel input { width: 70px; padding: 6px; margin-bottom: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 1em; }
-        .admin-btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 5px; margin-top: 10px; font-weight: bold; cursor: pointer; }
+        #admin-trigger { text-align: center; margin-top: 30px; color: #aaa; font-size: 0.85em; cursor: pointer; user-select: none; }
+        .admin-panel { display: none; background: #fffadc; border: 2px dashed var(--accent); padding: 15px; border-radius: 10px; margin-top: 15px; }
+        .admin-panel input { width: 65px; padding: 5px; margin: 4px 6px 4px 0; border: 1px solid #ccc; border-radius: 4px; font-size: 0.95em; }
+        .admin-btn { background: var(--primary); color: white; border: none; padding: 10px 16px; border-radius: 5px; margin-top: 10px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
 
     <h1 id="brand-header">चौधरी अचार (Choudhary Achar)</h1>
-    <p style="text-align: center; color: var(--secondary); font-style: italic; font-size: 1.2em; margin-bottom: 20px;">स्वाद ऐसा जो मन में समा जाए</p>
+    <p style="text-align: center; color: var(--secondary); font-style: italic; font-size: 1.15em; margin-top: 0; margin-bottom: 18px;">स्वाद ऐसा जो मन में समा जाए</p>
 
-    <!-- Trust & Care Notice -->
     <div class="trust-banner">
         <strong>✨ घर जैसा शुद्ध और साफ़ ✨</strong>
         बिना मिलावट के पारंपरिक स्वाद।<br>
         <small style="color: #666; font-style: italic;">*कृपया अचार निकालने के लिए हमेशा सूखे चम्मच का ही इस्तेमाल करें।</small>
     </div>
 
-    <!-- Product List -->
     <div id="products-container"></div>
 
-    <!-- Bulk / Event Order Section -->
-    <div class="bulk-banner">
-        <h3>🎉 शादी, पार्टी व बड़े आयोजन? 🎉</h3>
-        <p>शादी-ब्याह, किटी पार्टी या किसी भी खास मौके के लिए थोक (Bulk) ऑर्डर बुक करें।</p>
-        <a href="https://wa.me/919352926610?text=नमस्ते%20चौधरी%20अचार,%20मुझे%20शादी/पार्टी%20के%20लिए%20थोक%20ऑर्डर%20देना%20है।" class="bulk-btn" target="_blank">WhatsApp पर सीधा संपर्क करें</a>
+    <!-- ग्राहक व पेमेंट विवरण -->
+    <div class="customer-form">
+        <h3>डिलीवरी व भुगतान विवरण</h3>
+        
+        <div class="form-group">
+            <label for="cust-name">आपका नाम *</label>
+            <input type="text" id="cust-name" placeholder="अपना पूरा नाम लिखें" required>
+        </div>
+
+        <div class="form-group">
+            <label for="cust-phone">मोबाइल नंबर (WhatsApp) *</label>
+            <input type="tel" id="cust-phone" placeholder="अपना 10 अंकों का नंबर लिखें" required>
+        </div>
+
+        <div class="form-group">
+            <label for="cust-address">पूरा पता *</label>
+            <input type="text" id="cust-address" placeholder="मकान नंबर, गली, मोहल्ला व लैंडमार्क लिखें" required>
+        </div>
+
+        <div class="form-group">
+            <label for="payment-method">भुगतान का तरीका (Payment Method)</label>
+            <select id="payment-method" onchange="toggleUpiBox()">
+                <option value="Cash on Delivery (COD)">कैश ऑन डिलीवरी (Cash on Delivery)</option>
+                <option value="UPI / Online Payment">यूपीआई / ऑनलाइन पेमेंट (UPI / Online)</option>
+            </select>
+        </div>
+
+        <!-- डायरेक्ट UPI पेमेंट बॉक्स -->
+        <div id="upi-box" class="upi-box">
+            <div style="font-weight: bold; color: #2d5a27;">ऑनलाइन पेमेंट (PhonePe / GPay / Paytm)</div>
+            <div>
+                <span class="upi-id-text" id="upi-id">Azimattari@ybl</span>
+                <button type="button" class="copy-btn" onclick="copyUpi()">कॉपी करें</button>
+            </div>
+            <a id="upi-pay-link" href="#" class="pay-now-btn" onclick="return checkCartBeforePay()">💳 UPI से अभी पेमेंट करें (<span id="upi-amount">₹0</span>)</a>
+            <small style="display: block; margin-top: 8px; color: #444;">*पेमेंट करने के बाद नीचे से WhatsApp पर ऑर्डर भेजें और पेमेंट का स्क्रीनशॉट शेयर करें।</small>
+        </div>
     </div>
 
-    <!-- Hidden Admin Panel -->
+    <!-- शादी पार्टी थोक ऑर्डर -->
+    <div class="bulk-banner">
+        <h3>🎉 शादी, विवाह व पार्टी ऑर्डर 🎉</h3>
+        <p>शादी-विवाह, पार्टी या किसी भी बड़े आयोजन के लिए थोक (Bulk) ऑर्डर बुक किए जाते हैं।</p>
+        <a href="https://wa.me/919352926610?text=%E0%A4%B8%E0%A4%B2%E0%A4%BE%E0%A4%AE%20%E0%A4%9A%E0%A5%8C%E0%A4%A7%E0%A4%B0%E0%A5%80%20%E0%A4%85%E0%A4%9A%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%B6%E0%A4%BE%E0%A4%A6%E0%A5%80%2F%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A5%80%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%A5%E0%A5%8B%E0%A4%95%20%E0%A4%91%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A4%B0%20%E0%A4%AC%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" class="bulk-btn" target="_blank">WhatsApp पर बुकिंग करें</a>
+    </div>
+
+    <!-- गुप्त ओनर पैनल -->
     <div id="admin-trigger" onclick="toggleAdmin()">⚙️ ओनर सेटिंग्स</div>
     <div id="admin-panel" class="admin-panel">
-        <h3>ओनर मूल्य निर्धारण (Price Setup)</h3>
-        <p><small>*कीमतें बदलने के बाद "अपडेट करें" दबाएं। बदलाव तुरंत लाइव हो जाएंगे।</small></p>
+        <h3>ओनर रेट सेटिंग्स</h3>
+        <p><small>*रेट बदलकर सेव करें। सभी ग्राहकों के लिए स्थायी रूप से बदलने हेतु नीचे से नया रेट डेटा कॉपी करके कोड में पेस्ट कर सकते हैं।</small></p>
         <div id="admin-inputs"></div>
-        <button class="admin-btn" onclick="saveAdminPrices()">कीमतें सुरक्षित करें</button>
+        <button class="admin-btn" onclick="saveAdminPrices()">कीमतें सेव करें</button>
     </div>
 
-    <!-- Floating Cart Bar -->
+    <!-- फ्लोटिंग कार्ट बार -->
     <div class="cart-bar">
         <div class="cart-info">
             <span id="cart-count">0 आइटम</span> | कुल: <span id="cart-total">₹0</span>
-            <span id="delivery-msg" class="delivery-note">500g/1kg पर ₹50 डिलीवरी चार्ज | 2kg+ पर FREE डिलीवरी</span>
+            <span id="delivery-msg" class="delivery-note">500g/1kg पर ₹50 डिलीवरी | 2kg+ पर FREE</span>
         </div>
-        <button class="checkout-btn" onclick="checkout()">WhatsApp पर ऑर्डर भेजें</button>
+        <button class="checkout-btn" onclick="checkout()">WhatsApp ऑर्डर भेजें</button>
     </div>
 
     <script>
-        // डिफ़ॉल्ट कीमतें
+        const UPI_ID = "Azimattari@ybl";
+        const OWNER_PIN = "6610";
+        const WHATSAPP_NUMBER = "919352926610";
+
         let productPrices = {
             "केरी का अचार": { "500 ग्राम": 100, "1 किलो": 180, "2 किलो": 340, "5 किलो": 750 },
             "निचोड़ का अचार": { "500 ग्राम": 120, "1 किलो": 200, "2 किलो": 380, "5 किलो": 850 },
@@ -98,9 +151,18 @@
             "आंवले का मुरब्बा": { "500 ग्राम": 100, "1 किलो": 190, "2 किलो": 370, "5 किलो": 900 }
         };
 
-        let cart = [];
+        // कार्ट में आइटम की गिनती रखने के लिए
+        let cart = {};
+        let currentFinalTotal = 0;
 
-        // UI रेंडर करें
+        function getWeightInGrams(weightStr) {
+            if (weightStr.includes("500")) return 500;
+            if (weightStr.includes("1")) return 1000;
+            if (weightStr.includes("2")) return 2000;
+            if (weightStr.includes("5")) return 5000;
+            return 0;
+        }
+
         function renderProducts() {
             const container = document.getElementById('products-container');
             container.innerHTML = '';
@@ -111,11 +173,22 @@
                 
                 let weightHtml = '';
                 for (let [w, price] of Object.entries(weights)) {
+                    let key = `${name}__${w}`;
+                    let qty = cart[key] ? cart[key].qty : 0;
+
+                    let btnHtml = qty === 0 
+                        ? `<button class="add-btn" onclick="changeQty('${name}', '${w}', ${price}, 1)">+ जोड़ें</button>`
+                        : `<div class="qty-controls">
+                               <button class="qty-btn" onclick="changeQty('${name}', '${w}', ${price}, -1)">-</button>
+                               <span class="qty-num">${qty}</span>
+                               <button class="qty-btn" onclick="changeQty('${name}', '${w}', ${price}, 1)">+</button>
+                           </div>`;
+
                     weightHtml += `
                         <div class="weight-row">
                             <span>${w}</span>
                             <span class="price-tag">₹${price}</span>
-                            <button class="add-btn" onclick="addToCart('${name}', '${w}', ${price})">जोड़ें</button>
+                            ${btnHtml}
                         </div>
                     `;
                 }
@@ -128,72 +201,146 @@
             }
         }
 
-        function addToCart(name, weight, price) {
-            cart.push({ name, weight, price });
+        function changeQty(name, weight, price, delta) {
+            let key = `${name}__${weight}`;
+            if (!cart[key]) {
+                cart[key] = { name, weight, price, qty: 0 };
+            }
+            cart[key].qty += delta;
+            if (cart[key].qty <= 0) {
+                delete cart[key];
+            }
+            renderProducts();
             updateCart();
         }
 
         function updateCart() {
-            let total = 0;
-            let hasLargeItem = false;
+            let itemTotal = 0;
+            let totalItems = 0;
+            let totalGrams = 0;
 
-            cart.forEach(item => {
-                total += item.price;
-                if (item.weight.includes("2 किलो") || item.weight.includes("5 किलो")) {
-                    hasLargeItem = true;
-                }
-            });
-
-            // डिलीवरी लॉजिक: अगर कार्ट में केवल 500g या 1kg वाले आइटम हैं, तो ₹50 जुड़ेगा
-            let deliveryCharge = 50;
-            let deliveryText = "500g/1kg पर ₹50 डिलीवरी चार्ज | 2kg+ पर FREE डिलीवरी";
-
-            if (hasLargeItem) {
-                deliveryCharge = 0;
-                deliveryText = "🎉 2kg/5kg पर FREE डिलीवरी लागू है! 🎉";
-            } else if (cart.length === 0) {
-                deliveryCharge = 0;
-                deliveryText = "500g/1kg पर ₹50 डिलीवरी चार्ज | 2kg+ पर FREE";
+            for (let key in cart) {
+                let item = cart[key];
+                itemTotal += item.price * item.qty;
+                totalItems += item.qty;
+                totalGrams += getWeightInGrams(item.weight) * item.qty;
             }
 
-            let finalTotal = total + deliveryCharge;
+            let deliveryCharge = 0;
+            let deliveryText = "500g/1kg पर ₹50 डिलीवरी | 2kg+ पर FREE";
 
-            document.getElementById('cart-count').innerText = `${cart.length} आइटम`;
-            document.getElementById('cart-total').innerText = `₹${finalTotal}`;
+            if (totalItems > 0) {
+                if (totalGrams >= 2000) {
+                    deliveryCharge = 0;
+                    deliveryText = "🎉 2 किलो या उससे अधिक पर FREE डिलीवरी!";
+                } else {
+                    deliveryCharge = 50;
+                    deliveryText = "₹50 डिलीवरी चार्ज जुड़ा है (2kg+ पर FREE)";
+                }
+            }
+
+            currentFinalTotal = itemTotal + deliveryCharge;
+
+            document.getElementById('cart-count').innerText = `${totalItems} आइटम`;
+            document.getElementById('cart-total').innerText = `₹${currentFinalTotal}`;
             document.getElementById('delivery-msg').innerText = deliveryText;
+            
+            // UPI लिंक और रकम अपडेट करें
+            document.getElementById('upi-amount').innerText = `₹${currentFinalTotal}`;
+            let upiUrl = `upi://pay?pa=${UPI_ID}&pn=Choudhary%20Achar&am=${currentFinalTotal}&cu=INR&tn=Choudhary%20Achar%20Order`;
+            document.getElementById('upi-pay-link').href = upiUrl;
+        }
+
+        function toggleUpiBox() {
+            let method = document.getElementById('payment-method').value;
+            let box = document.getElementById('upi-box');
+            box.style.display = method.includes("UPI") ? "block" : "none";
+        }
+
+        function copyUpi() {
+            navigator.clipboard.writeText(UPI_ID).then(() => {
+                alert("UPI आईडी कॉपी हो गई: " + UPI_ID);
+            }).catch(() => {
+                alert("UPI आईडी: " + UPI_ID);
+            });
+        }
+
+        function checkCartBeforePay() {
+            if (currentFinalTotal <= 0) {
+                alert("पेमेंट करने से पहले कृपया मेनू से कोई अचार चुनें!");
+                return false;
+            }
+            return true;
         }
 
         function checkout() {
-            if (cart.length === 0) {
+            let keys = Object.keys(cart);
+            if (keys.length === 0) {
                 alert("कृपया पहले मेनू से कोई अचार चुनें!");
                 return;
             }
 
-            let summary = cart.map(item => `• ${item.name} (${item.weight}) - ₹${item.price}`).join('\n');
-            let itemTotal = cart.reduce((sum, item) => sum + item.price, 0);
-            
-            // डिलीवरी चेक
-            let hasLargeItem = cart.some(item => item.weight.includes("2 किलो") || item.weight.includes("5 किलो"));
-            let deliveryFee = hasLargeItem ? 0 : 50;
+            let name = document.getElementById('cust-name').value.trim();
+            let phone = document.getElementById('cust-phone').value.trim();
+            let address = document.getElementById('cust-address').value.trim();
+            let payment = document.getElementById('payment-method').value;
+
+            if (!name || !phone || !address) {
+                alert("कृपया अपना नाम, मोबाइल नंबर और पूरा पता भरें!");
+                document.getElementById('cust-name').focus();
+                return;
+            }
+
+            let summaryLines = [];
+            let itemTotal = 0;
+            let totalGrams = 0;
+
+            keys.forEach(key => {
+                let item = cart[key];
+                let lineTotal = item.price * item.qty;
+                itemTotal += lineTotal;
+                totalGrams += getWeightInGrams(item.weight) * item.qty;
+                summaryLines.push(`• ${item.name} (${item.weight}) x ${item.qty} = ₹${lineTotal}`);
+            });
+
+            let deliveryFee = totalGrams >= 2000 ? 0 : 50;
             let finalBill = itemTotal + deliveryFee;
+            let deliveryLine = deliveryFee === 0 ? "डिलीवरी: FREE (2kg+ ऑर्डर)" : `डिलीवरी चार्ज: ₹${deliveryFee}`;
+            let upiNote = payment.includes("UPI") ? `\n💳 UPI ID: ${UPI_ID}` : "";
 
-            let deliveryLine = deliveryFee === 0 ? "डिलीवरी: FREE (बड़ा पैक)" : `डिलीवरी चार्ज: ₹${deliveryFee}`;
-
-            let message = `नमस्ते चौधरी अचार,\n\nमुझे निम्न ऑर्डर बुक करना है:\n\n${summary}\n\nआइटम कुल: ₹${itemTotal}\n${deliveryLine}\n─────────────────\nकुल भुगतान: ₹${finalBill}\n─────────────────\n\nकृपया डिलीवरी कंफर्म करें।`;
+            let message = `सलाम चौधरी अचार,\nमेरा नया ऑर्डर:\n\n` +
+                          `👤 ग्राहक विवरण:\nनाम: ${name}\nफ़ोन: ${phone}\nपता: ${address}\n\n` +
+                          `📦 ऑर्डर विवरण:\n${summaryLines.join('\n')}\n\n` +
+                          `💰 भुगतान का तरीका: ${payment}${upiNote}\n` +
+                          `─────────────────\n` +
+                          `आइटम कुल: ₹${itemTotal}\n` +
+                          `${deliveryLine}\n` +
+                          `─────────────────\n` +
+                          `कुल भुगतान: ₹${finalBill}\n` +
+                          `─────────────────`;
             
-            let url = `https://wa.me/919829136610?text=${encodeURIComponent(message)}`;
+            let url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
         }
 
-        // ओनर पैनल Functionality
+        // ओनर पैनल (पिन लॉक के साथ)
         let tapCount = 0;
         function toggleAdmin() {
             tapCount++;
             if (tapCount >= 5) {
                 tapCount = 0;
                 let panel = document.getElementById('admin-panel');
-                panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
-                if(panel.style.display === 'block') buildAdminInputs();
+                if (panel.style.display === 'block') {
+                    panel.style.display = 'none';
+                } else {
+                    let enteredPin = prompt("ओनर पिन (PIN) डालें:");
+                    if (enteredPin === OWNER_PIN) {
+                        panel.style.display = 'block';
+                        buildAdminInputs();
+                    } else if (enteredPin !== null) {
+                        alert("❌ गलत पिन!");
+                    }
+                }
             }
         }
 
@@ -227,7 +374,6 @@
             alert("✅ कीमतें अपडेट हो गई हैं!");
         }
 
-        // लोड होते ही चालू करें
         if(localStorage.getItem('choudhary_prices')) {
             productPrices = JSON.parse(localStorage.getItem('choudhary_prices'));
         }
