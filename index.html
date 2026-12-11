@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>चौधरी अचार | स्वाद ऐसा जो मन में समा जाए</title>
     <style>
         :root {
@@ -12,62 +12,90 @@
             --bg: #fffcf5;
             --text: #222222;
         }
-        body { font-family: sans-serif; background: var(--bg); color: var(--text); padding: 15px; margin: 0; padding-bottom: 90px; }
+        body { font-family: sans-serif; background: var(--bg); color: var(--text); padding: 15px; margin: 0; padding-bottom: 150px; }
         h1, h2, h3 { color: var(--primary); text-align: center; }
+        
+        /* Trust Banner */
+        .trust-banner { background: #eef8ee; border: 1px solid #c2e2c2; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-size: 0.95em; color: #333; }
+        .trust-banner strong { color: var(--secondary); display: block; margin-bottom: 4px; }
+
         .product-card { background: #fff; border: 1px solid #ddd; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
         .product-title { font-weight: bold; font-size: 1.2em; color: var(--text); margin-bottom: 10px; }
         .weight-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
         .weight-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; }
-        .price-tag { font-weight: bold; color: var(--secondary); }
-        .add-btn { background: var(--primary); color: white; border: none; padding: 6px 14px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .price-tag { font-weight: bold; color: var(--secondary); font-size: 1.05em; }
+        .add-btn { background: var(--primary); color: white; border: none; padding: 6px 16px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .add-btn:hover { background: #711900; }
         
+        /* Bulk Order Section */
+        .bulk-banner { background: #fff2e6; border: 2px dashed var(--accent); padding: 18px; border-radius: 12px; margin: 30px 0; text-align: center; }
+        .bulk-banner h3 { margin-top: 0; color: var(--primary); }
+        .bulk-btn { display: inline-block; background: #25d366; color: white; padding: 12px 24px; text-decoration: none; border-radius: 25px; font-weight: bold; margin-top: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
         /* Floating Cart Bar */
-        .cart-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--secondary); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 1000; }
-        .cart-info { font-weight: bold; }
-        .checkout-btn { background: var(--accent); color: #333; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; }
+        .cart-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--secondary); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; box-shadow: 0 -2px 12px rgba(0,0,0,0.15); z-index: 1000; }
+        .cart-info { font-weight: bold; font-size: 1.1em; }
+        .delivery-note { font-size: 0.8em; color: #e1ffe1; display: block; margin-top: 3px; }
+        .checkout-btn { background: var(--accent); color: #222; border: none; padding: 12px 24px; border-radius: 6px; font-weight: bold; cursor: pointer; text-decoration: none; font-size: 0.95em; }
 
         /* Admin Panel */
-        #admin-trigger { text-align: center; margin-top: 30px; color: #888; font-size: 0.8em; cursor: pointer; }
-        .admin-panel { display: none; background: #fff5e6; border: 2px dashed var(--accent); padding: 20px; border-radius: 10px; margin-top: 10px; }
-        .admin-panel input { width: 60px; padding: 5px; margin-bottom: 5px; }
-        .admin-btn { background: var(--primary); color: white; border: none; padding: 8px 15px; border-radius: 5px; margin-top: 10px; cursor: pointer; }
+        #admin-trigger { text-align: center; margin-top: 50px; color: #aaa; font-size: 0.85em; cursor: pointer; user-select: none; }
+        .admin-panel { display: none; background: #fffadc; border: 2px dashed var(--accent); padding: 20px; border-radius: 10px; margin-top: 15px; }
+        .admin-panel input { width: 70px; padding: 6px; margin-bottom: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 1em; }
+        .admin-btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 5px; margin-top: 10px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
 
     <h1 id="brand-header">चौधरी अचार (Choudhary Achar)</h1>
-    <p style="text-align: center; color: var(--secondary); font-style: italic;">स्वाद ऐसा जो मन में समा जाए</p>
+    <p style="text-align: center; color: var(--secondary); font-style: italic; font-size: 1.2em; margin-bottom: 20px;">स्वाद ऐसा जो मन में समा जाए</p>
 
-    <div id="products-container"></div>
-
-    <!-- ओनर पैनल -->
-    <div id="admin-trigger" onclick="toggleAdmin()">ओनर सेटिंग्स (गुप्त)</div>
-    <div id="admin-panel" class="admin-panel">
-        <h3>मूल्य निर्धारण (Price Setup)</h3>
-        <p><small>*बदलाव करने के बाद "कोड कॉपी करें" दबाएं और इसे GitHub पर पेस्ट कर दें।</small></p>
-        <div id="admin-inputs"></div>
-        <button class="admin-btn" onclick="saveAdminPrices()">कोड कॉपी करें</button>
+    <!-- Trust & Care Notice -->
+    <div class="trust-banner">
+        <strong>✨ घर जैसा शुद्ध और साफ़ ✨</strong>
+        बिना मिलावट के पारंपरिक स्वाद।<br>
+        <small style="color: #666; font-style: italic;">*कृपया अचार निकालने के लिए हमेशा सूखे चम्मच का ही इस्तेमाल करें।</small>
     </div>
 
-    <!-- फ्लोटिंग कार्ट -->
+    <!-- Product List -->
+    <div id="products-container"></div>
+
+    <!-- Bulk / Event Order Section -->
+    <div class="bulk-banner">
+        <h3>🎉 शादी, पार्टी व बड़े आयोजन? 🎉</h3>
+        <p>शादी-ब्याह, किटी पार्टी या किसी भी खास मौके के लिए थोक (Bulk) ऑर्डर बुक करें।</p>
+        <a href="https://wa.me/919352926610?text=नमस्ते%20चौधरी%20अचार,%20मुझे%20शादी/पार्टी%20के%20लिए%20थोक%20ऑर्डर%20देना%20है।" class="bulk-btn" target="_blank">WhatsApp पर सीधा संपर्क करें</a>
+    </div>
+
+    <!-- Hidden Admin Panel -->
+    <div id="admin-trigger" onclick="toggleAdmin()">⚙️ ओनर सेटिंग्स</div>
+    <div id="admin-panel" class="admin-panel">
+        <h3>ओनर मूल्य निर्धारण (Price Setup)</h3>
+        <p><small>*कीमतें बदलने के बाद "अपडेट करें" दबाएं। बदलाव तुरंत लाइव हो जाएंगे।</small></p>
+        <div id="admin-inputs"></div>
+        <button class="admin-btn" onclick="saveAdminPrices()">कीमतें सुरक्षित करें</button>
+    </div>
+
+    <!-- Floating Cart Bar -->
     <div class="cart-bar">
         <div class="cart-info">
             <span id="cart-count">0 आइटम</span> | कुल: <span id="cart-total">₹0</span>
+            <span id="delivery-msg" class="delivery-note">500g/1kg पर ₹50 डिलीवरी चार्ज | 2kg+ पर FREE डिलीवरी</span>
         </div>
         <button class="checkout-btn" onclick="checkout()">WhatsApp पर ऑर्डर भेजें</button>
     </div>
 
     <script>
-        // डिफ़ॉल्ट कीमतें (यहाँ से आप बदलाव कर सकते हैं)
+        // डिफ़ॉल्ट कीमतें
         let productPrices = {
-            "केरी का अचार": { "500g": 100, "1kg": 180, "2kg": 340, "5kg": 750 },
-            "निचोड़ का अचार": { "500g": 120, "1kg": 200, "2kg": 380, "5kg": 850 },
-            "आंवले का अचार": { "500g": 90, "1kg": 160, "2kg": 300, "5kg": 700 },
-            "हल्दी का अचार": { "500g": 110, "1kg": 190, "2kg": 360, "5kg": 800 },
-            "नींबू का अचार": { "500g": 100, "1kg": 180, "2kg": 340, "5kg": 750 },
-            "हरी मिर्च का अचार": { "500g": 100, "1kg": 180, "2kg": 340, "5kg": 750 },
-            "लाल मिर्च का भरवां अचार": { "500g": 120, "1kg": 200, "2kg": 380, "5kg": 850 },
-            "आंवले का मुरब्बा": { "500g": 100, "1kg": 190, "2kg": 370, "5kg": 900 }
+            "केरी का अचार": { "500 ग्राम": 100, "1 किलो": 180, "2 किलो": 340, "5 किलो": 750 },
+            "निचोड़ का अचार": { "500 ग्राम": 120, "1 किलो": 200, "2 किलो": 380, "5 किलो": 850 },
+            "आंवले का अचार": { "500 ग्राम": 90, "1 किलो": 160, "2 किलो": 300, "5 किलो": 700 },
+            "हल्दी का अचार": { "500 ग्राम": 110, "1 किलो": 190, "2 किलो": 360, "5 किलो": 800 },
+            "नींबू का अचार": { "500 ग्राम": 100, "1 किलो": 180, "2 किलो": 340, "5 किलो": 750 },
+            "हरी मिर्च का अचार": { "500 ग्राम": 120, "1 किलो": 220, "2 किलो": 420, "5 किलो": 950 },
+            "लाल मिर्च का भरवां अचार": { "500 ग्राम": 150, "1 किलो": 280, "2 किलो": 540, "5 किलो": 1200 },
+            "आंवले का मुरब्बा": { "500 ग्राम": 100, "1 किलो": 190, "2 किलो": 370, "5 किलो": 900 }
         };
 
         let cart = [];
@@ -106,31 +134,62 @@
         }
 
         function updateCart() {
-            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            let total = 0;
+            let hasLargeItem = false;
+
+            cart.forEach(item => {
+                total += item.price;
+                if (item.weight.includes("2 किलो") || item.weight.includes("5 किलो")) {
+                    hasLargeItem = true;
+                }
+            });
+
+            // डिलीवरी लॉजिक: अगर कार्ट में केवल 500g या 1kg वाले आइटम हैं, तो ₹50 जुड़ेगा
+            let deliveryCharge = 50;
+            let deliveryText = "500g/1kg पर ₹50 डिलीवरी चार्ज | 2kg+ पर FREE डिलीवरी";
+
+            if (hasLargeItem) {
+                deliveryCharge = 0;
+                deliveryText = "🎉 2kg/5kg पर FREE डिलीवरी लागू है! 🎉";
+            } else if (cart.length === 0) {
+                deliveryCharge = 0;
+                deliveryText = "500g/1kg पर ₹50 डिलीवरी चार्ज | 2kg+ पर FREE";
+            }
+
+            let finalTotal = total + deliveryCharge;
+
             document.getElementById('cart-count').innerText = `${cart.length} आइटम`;
-            document.getElementById('cart-total').innerText = `₹${total}`;
+            document.getElementById('cart-total').innerText = `₹${finalTotal}`;
+            document.getElementById('delivery-msg').innerText = deliveryText;
         }
 
         function checkout() {
             if (cart.length === 0) {
-                alert("कृपया पहले कोई अचार चुनें!");
+                alert("कृपया पहले मेनू से कोई अचार चुनें!");
                 return;
             }
 
             let summary = cart.map(item => `• ${item.name} (${item.weight}) - ₹${item.price}`).join('\n');
-            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            let itemTotal = cart.reduce((sum, item) => sum + item.price, 0);
             
-            let message = `नमस्ते चौधरी अचार,\n\nमेरा ऑर्डर:\n${summary}\n\nकुल बिल: ₹${total}\n\nकृपया डिलीवरी कन्फर्म करें।`;
+            // डिलीवरी चेक
+            let hasLargeItem = cart.some(item => item.weight.includes("2 किलो") || item.weight.includes("5 किलो"));
+            let deliveryFee = hasLargeItem ? 0 : 50;
+            let finalBill = itemTotal + deliveryFee;
+
+            let deliveryLine = deliveryFee === 0 ? "डिलीवरी: FREE (बड़ा पैक)" : `डिलीवरी चार्ज: ₹${deliveryFee}`;
+
+            let message = `नमस्ते चौधरी अचार,\n\nमुझे निम्न ऑर्डर बुक करना है:\n\n${summary}\n\nआइटम कुल: ₹${itemTotal}\n${deliveryLine}\n─────────────────\nकुल भुगतान: ₹${finalBill}\n─────────────────\n\nकृपया डिलीवरी कंफर्म करें।`;
             
             let url = `https://wa.me/919829136610?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
         }
 
-        // ओनर पैनल फंक्शन
+        // ओनर पैनल Functionality
         let tapCount = 0;
         function toggleAdmin() {
             tapCount++;
-            if (tapCount >= 3) {
+            if (tapCount >= 5) {
                 tapCount = 0;
                 let panel = document.getElementById('admin-panel');
                 panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
@@ -145,7 +204,7 @@
             container.innerHTML = '';
             for (let [name, weights] of Object.entries(productPrices)) {
                 let div = document.createElement('div');
-                div.style.marginBottom = '10px';
+                div.style.marginBottom = '12px';
                 div.innerHTML = `<strong>${name}</strong><br>`;
                 for (let [w, p] of Object.entries(weights)) {
                     div.innerHTML += `${w}: <input type="number" data-item="${name}" data-weight="${w}" value="${p}"> `;
@@ -164,16 +223,16 @@
 
             localStorage.setItem('choudhary_prices', JSON.stringify(productPrices));
             renderProducts();
-            
-            // कोड का अलर्ट ताकि यूजर अपडेटेड कोड कॉपी कर सके
-            alert("कीमतें अपडेट हो गई हैं! आप ब्राउज़र कंसोल से या GitHub पर सीधे 'productPrices' ऑब्जेक्ट बदल सकते हैं।");
+            updateCart();
+            alert("✅ कीमतें अपडेट हो गई हैं!");
         }
 
-        // लोड होते ही चलाएं
+        // लोड होते ही चालू करें
         if(localStorage.getItem('choudhary_prices')) {
             productPrices = JSON.parse(localStorage.getItem('choudhary_prices'));
         }
         renderProducts();
+        updateCart();
     </script>
 </body>
 </html>
