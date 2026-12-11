@@ -61,17 +61,17 @@
             card.innerHTML = `
                 <div class="product-title">${item}</div>
                 <div class="price-list">
-                    • 500 ग्राम: ₹150 + ₹50 (डिलीवरी चार्ज)<br>
-                    • 1 किलो: ₹280 + ₹50 (डिलीवरी चार्ज)<br>
-                    • 2 किलो: ₹550 (FREE डिलीवरी)<br>
-                    • 5 किलो: ₹1300 (FREE डिलीवरी)
+                    • 500 ग्राम: ₹100 + ₹50 (डिलीवरी चार्ज)<br>
+                    • 1 किलो: ₹180 + ₹50 (डिलीवरी चार्ज)<br>
+                    • 2 किलो: ₹340 (FREE डिलीवरी)<br>
+                    • 5 किलो: ₹750 (FREE डिलीवरी)
                 </div>
                 <select class="weight-select" onchange="updateOrderLink('${item}', this)">
                     <option value="">वजन चुनें...</option>
-                    <option value="500 ग्राम (₹150 + ₹50 डिलीवरी)">500 ग्राम (₹150)</option>
-                    <option value="1 किलो (₹280 + ₹50 डिलीवरी)">1 किलो (₹280)</option>
-                    <option value="2 किलो (₹550 - FREE डिलीवरी)">2 किलो (₹550)</option>
-                    <option value="5 किलो (₹1300 - FREE डिलीवरी)">5 किलो (₹1300)</option>
+                    <option value="500 ग्राम (₹100 + ₹50 डिलीवरी)">500 ग्राम (₹100)</option>
+                    <option value="1 किलो (₹180 + ₹50 डिलीवरी)">1 किलो (₹180)</option>
+                    <option value="2 किलो (₹340 - FREE डिलीवरी)">2 किलो (₹340)</option>
+                    <option value="5 किलो (₹750 - FREE डिलीवरी)">5 किलो (₹750)</option>
                 </select>
                 <a id="link-${item.replace(/\s+/g, '')}" href="#" target="_blank" style="display:none;">
                     <button class="order-btn">WhatsApp पर ऑर्डर करें</button>
